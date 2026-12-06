@@ -8,33 +8,50 @@ function storageKey(field) {
   return `cddlbmrc:v1:${pagePath}:${field.id}`;
 }
 
+const groups = new Map();
+
 for (const field of answers) {
+  const group = field.dataset.correction || field.id;
+  if (!groups.has(group)) groups.set(group, []);
+  groups.get(group).push(field);
+
   try {
-    field.value = localStorage.getItem(storageKey(field)) ?? '';
+    let saved = localStorage.getItem(storageKey(field));
+    if (saved === null && field.id === 'sony') {
+      saved = localStorage.getItem(`cddlbmrc:v1:${pagePath.replace(/application$/, 'mission-4')}:sony`);
+    }
+    field.value = saved ?? '';
   } catch {
     status.textContent = 'Le stockage est indisponible. Recopie tes réponses avant de quitter la page.';
   }
+}
 
-  const correction = document.getElementById(field.id + '-correction');
+for (const [group, fields] of groups) {
+  const correction = document.getElementById(group + '-correction');
   const button = document.querySelector(`[aria-controls="${correction.id}"]`);
-  button.hidden = false;
-  button.disabled = !field.value.trim();
+  const updateAvailability = () => {
+    button.disabled = correction.hidden && !fields.some(field => field.value.trim());
+  };
 
-  field.addEventListener('input', () => {
-    button.disabled = !field.value.trim() && correction.hidden;
-    try {
-      localStorage.setItem(storageKey(field), field.value);
-      status.textContent = 'Réponses enregistrées sur cet appareil.';
-    } catch {
-      status.textContent = 'Le stockage est indisponible. Recopie tes réponses avant de quitter la page.';
-    }
-  });
+  button.hidden = false;
+  updateAvailability();
+  for (const field of fields) {
+    field.addEventListener('input', () => {
+      updateAvailability();
+      try {
+        localStorage.setItem(storageKey(field), field.value);
+        status.textContent = 'Réponses enregistrées sur cet appareil.';
+      } catch {
+        status.textContent = 'Le stockage est indisponible. Recopie tes réponses avant de quitter la page.';
+      }
+    });
+  }
 
   button.addEventListener('click', () => {
     correction.hidden = !correction.hidden;
     button.setAttribute('aria-expanded', String(!correction.hidden));
     button.textContent = correction.hidden ? 'Afficher le corrigé' : 'Masquer le corrigé';
-    button.disabled = correction.hidden && !field.value.trim();
+    updateAvailability();
   });
 }
 
