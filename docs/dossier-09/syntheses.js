@@ -16,16 +16,16 @@ for (const form of document.querySelectorAll('form[data-synthese]')) {
   submit.disabled = false;
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    const code = input.value.toUpperCase().replace(/[\s-]/g, '');
-    if (!/^[A-HJ-NP-Z2-9]{12}$/.test(code)) {
-      status.textContent = 'Vérifie le code remis en classe.';
+    const code = input.value.trim().toUpperCase();
+    if (!/^[A-HJ-NP-Z2-9]{4}$/.test(code)) {
+      status.textContent = 'Saisis les quatre caractères du code remis en classe.';
       input.focus();
       return;
     }
     submit.disabled = true;
     status.textContent = 'Vérification du code…';
     try {
-      const response = await fetch(`${document.body.dataset.synthesesBase ?? ""}syntheses/${name}.enc`);
+      const response = await fetch(`${document.body.dataset.synthesesBase ?? ""}syntheses/${name}.enc?v=4`);
       if (!response.ok) throw new Error('Téléchargement indisponible. Réessaie dans un instant.');
       const bytes = new Uint8Array(await response.arrayBuffer());
       if (bytes.length < 45) throw new Error('Fichier indisponible. Réessaie dans un instant.');
