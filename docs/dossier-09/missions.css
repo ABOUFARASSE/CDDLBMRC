@@ -101,3 +101,15 @@ figcaption { margin-top: .5rem; color: #4d4d4d; font-size: .9rem; }
   .skip { z-index: 4; }
   html { scroll-padding-top: 4rem; }
 }
+
+.synthese-download { scroll-margin-top: 5rem; }
+.synthese-download input {
+  font: inherit;
+  display: block;
+  width: min(100%, 16rem);
+  margin: .25rem 0 .65rem;
+  padding: .35rem .55rem;
+  border: 1px solid #7f7a73;
+  border-radius: .25rem;
+}
+.synthese-download [role="status"] { min-height: 1.65em; margin-bottom: 0; }
