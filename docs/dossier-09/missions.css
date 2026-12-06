@@ -113,3 +113,5 @@ figcaption { margin-top: .5rem; color: #4d4d4d; font-size: .9rem; }
   border-radius: .25rem;
 }
 .synthese-download [role="status"] { min-height: 1.65em; margin-bottom: 0; }
+.synthese-result img { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+.synthese-result a { margin: 0 .35rem .35rem 0; }
