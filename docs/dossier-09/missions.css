@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #24211f;
+  background: #f7f5f0;
+  line-height: 1.65;
+  --accent: #175245;
+  --border: #c9c1b4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: white; border-bottom: 1px solid var(--border); }
+header nav, main { width: min(54rem, calc(100% - 2rem)); margin-inline: auto; }
+header nav { padding-block: .8rem; }
+main { margin-block: 2rem 4rem; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.16; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-block: .35rem 1rem; }
+h2 { font-size: 1.65rem; }
+h3 { font-size: 1rem; line-height: 1.5; }
+h4 { margin: 0; }
+.eyebrow { font-size: .9rem; color: #544d46; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible, textarea:focus-visible, .table-wrap:focus-visible { outline: 3px solid #175245; outline-offset: .25em; }
+.skip { position: absolute; top: -4rem; background: white; padding: .5rem; }
+.skip:focus { top: .25rem; }
+main > section { margin-block: 2rem; border-top: 1px solid var(--border); }
+.mission-list { padding-left: 1.5rem; }
+.mission-list li { padding: .5rem 0; }
+button, .button { font: inherit; border-radius: .3rem; padding: .45rem .8rem; cursor: pointer; }
+.button { display: inline-block; border: 1px solid var(--accent); background: var(--accent); color: white; }
+button.reveal { background: white; border: 1px solid var(--accent); color: var(--accent); }
+button:disabled { opacity: .65; cursor: default; }
+[hidden] { display: none !important; }
+.exercise { margin-block: 1rem; padding: 1rem; background: white; border: 1px solid var(--border); border-radius: .35rem; }
+.exercise h3 { margin-top: 0; }
+textarea { display: block; width: 100%; padding: .6rem; margin-bottom: .7rem; font: inherit; border: 1px solid #7f7a73; border-radius: .25rem; resize: vertical; }
+.correction { margin-top: .9rem; padding: .8rem; background: #e9f2ec; border-left: .2rem solid var(--accent); }
+.correction p { margin: .25rem 0 0; }
+#save-status { min-height: 1.65em; color: var(--accent); font-size: .9rem; }
+.player iframe { display: block; width: 100%; border: 0; aspect-ratio: 16 / 9; background: #24211f; }
+.table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+table { width: 100%; border-collapse: collapse; background: white; }
+caption { text-align: left; font-weight: 700; padding-bottom: .35rem; }
+th, td { padding: .55rem; text-align: left; vertical-align: top; border: 1px solid var(--border); }
+th { background: #ebe8df; }
+.step-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; border-top: 1px solid var(--border); padding-top: 1rem; }
