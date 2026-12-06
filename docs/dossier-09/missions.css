@@ -61,3 +61,23 @@ figcaption { margin-top: .5rem; color: #4d4d4d; font-size: .9rem; }
 .site-menu a:hover { text-decoration: underline; }
 .site-menu [aria-current="page"] { font-weight: 700; border-bottom: 2px solid currentColor; }
 .site-header { border-top: 2px solid #24211f; }
+
+.page-layout { width: min(74rem, calc(100% - 2rem)); margin-inline: auto; }
+.page-layout main { width: 100%; max-width: 54rem; min-width: 0; }
+.site-sidebar { display: none; }
+@media (min-width: 64rem) {
+  .page-layout { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 2rem; }
+  .site-sidebar { display: block; position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow-y: auto; margin-block: 2rem; padding: 0 .85rem .5rem .3rem; border-right: 1px solid var(--border); }
+  .side-title { margin: 0 0 .5rem; font-weight: 700; }
+  .side-menu { list-style: none; padding: .2rem; margin: 0; }
+  .side-menu a { display: block; padding: .25rem .55rem; border-left: 2px solid transparent; text-decoration: none; }
+  .side-menu a:hover { text-decoration: underline; }
+  .side-menu [aria-current="page"] { border-color: currentColor; background: #eeeeee; font-weight: 700; }
+}
+@media (max-width: 63.999rem) {
+  .site-header { position: sticky; top: 0; z-index: 3; }
+  .site-header nav { overflow-x: auto; padding: .55rem .25rem; }
+  .site-menu { flex-wrap: nowrap; width: max-content; }
+  .site-menu a { white-space: nowrap; }
+  main, textarea, button { scroll-margin-top: 5rem; }
+}
