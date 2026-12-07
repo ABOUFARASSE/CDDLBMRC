@@ -1,0 +1,10 @@
+main { max-width: 72rem; margin-inline: auto; padding: 2rem; }
+label { display: inline-block; margin: .25rem .75rem .25rem 0; }
+#resultats article { margin-block: 2rem; border-top: 1px solid #bbb; }
+#resultats dd { margin: .25rem 0 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+#resultats dt { font-weight: bold; }
+@media print {
+  .screen { display: none !important; }
+  main { max-width: none; margin: 0; padding: 0; }
+  h2, h3, dt { break-after: avoid; }
+}

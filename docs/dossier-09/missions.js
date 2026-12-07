@@ -1,13 +1,6 @@
 'use strict';
 
 const answers = [...document.querySelectorAll('textarea[data-answer]')];
-const status = document.getElementById('save-status');
-const pagePath = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
-
-function storageKey(field) {
-  return `cddlbmrc:v1:${pagePath}:${field.id}`;
-}
-
 const groups = new Map();
 
 for (const field of answers) {
@@ -15,15 +8,7 @@ for (const field of answers) {
   if (!groups.has(group)) groups.set(group, []);
   groups.get(group).push(field);
 
-  try {
-    let saved = localStorage.getItem(storageKey(field));
-    if (saved === null && field.id === 'sony') {
-      saved = localStorage.getItem(`cddlbmrc:v1:${pagePath.replace(/application$/, 'mission-4')}:sony`);
-    }
-    field.value = saved ?? '';
-  } catch {
-    status.textContent = 'Le stockage est indisponible. Recopie tes réponses avant de quitter la page.';
-  }
+
 }
 
 for (const [group, fields] of groups) {
@@ -36,15 +21,7 @@ for (const [group, fields] of groups) {
   button.hidden = false;
   updateAvailability();
   for (const field of fields) {
-    field.addEventListener('input', () => {
-      updateAvailability();
-      try {
-        localStorage.setItem(storageKey(field), field.value);
-        status.textContent = 'Réponses enregistrées sur cet appareil.';
-      } catch {
-        status.textContent = 'Le stockage est indisponible. Recopie tes réponses avant de quitter la page.';
-      }
-    });
+    field.addEventListener('input', updateAvailability);
   }
 
   button.addEventListener('click', () => {

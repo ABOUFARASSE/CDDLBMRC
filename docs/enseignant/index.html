@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace enseignant · Dossier 9</title>
+<link rel="stylesheet" href="../dossier-09/missions.css">
+<link rel="stylesheet" href="enseignant.css">
+<script src="enseignant.js" defer></script>
+</head>
+<body>
+<main>
+<nav class="screen" aria-label="Retour au cours"><a href="../">Retour à l’accueil</a></nav>
+<h1>Réponses des élèves · Dossier 9</h1>
+<form id="ouvrir" class="identite-form screen">
+<label>Code enseignant <input type="password" name="code" autocomplete="off" required></label>
+<button class="button">Ouvrir l’espace</button>
+</form>
+<p id="etat" class="screen" role="status"></p>
+<section id="espace" hidden>
+<div class="screen">
+<p>Importez les fichiers remis par les élèves. Pour chaque session, la version la plus récente est conservée.</p>
+<label>Fichiers des élèves <input id="fichiers" type="file" accept=".cddlbmrc" multiple></label>
+<p><label>Groupe <select id="groupe"><option value="">Tous les groupes</option></select></label>
+<label>Activité <select id="mission"><option value="">Toutes les activités</option></select></label></p>
+<button type="button" class="reveal" id="csv">Télécharger le CSV</button>
+<button type="button" class="reveal" id="pdf">Imprimer / Enregistrer en PDF</button>
+<button type="button" class="reveal" id="fermer">Fermer l’espace</button>
+</div>
+<div id="resultats"></div>
+</section>
+</main>
+</body>
+</html>

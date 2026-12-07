@@ -115,3 +115,10 @@ figcaption { margin-top: .5rem; color: #4d4d4d; font-size: .9rem; }
 .synthese-download [role="status"] { min-height: 1.65em; margin-bottom: 0; }
 .synthese-result img { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
 .synthese-result a { margin: 0 .35rem .35rem 0; }
+
+#identification-eleve { margin-block: 1.25rem 2rem; padding: 1rem 1.25rem; border: 1px solid #bcbbc4; border-radius: .5rem; }
+#identification-eleve h2 { margin-top: 0; }
+.identite-form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.identite-form[hidden] { display: none; }
+.identite-form label { display: grid; gap: .25rem; }
+.identite-form input { padding: .5rem; border: 1px solid #777; border-radius: .25rem; font: inherit; max-width: 100%; }
