@@ -16,6 +16,7 @@
   let student;
   let timer;
   let sending = false;
+  let restoring = false;
   function work() { return read(workKey); }
 
   async function save(leave = false) {
@@ -88,10 +89,13 @@
       };
     }
     const answers = student ? work()?.pages[page]?.answers : null;
+    restoring = true;
     for (const field of fields) {
       field.disabled = !student;
       field.value = answers?.[field.id]?.value ?? '';
+      field.dispatchEvent(new Event('input'));
     }
+    restoring = false;
     if (saveButton) saveButton.disabled = !student;
     if (status) status.textContent = student ? '' : 'Identifie-toi pour saisir tes réponses.';
     if (student) schedule();
@@ -100,7 +104,7 @@
   for (const field of fields) {
     field.maxLength = 2000;
     field.addEventListener('input', () => {
-      if (!student) return;
+      if (!student || restoring) return;
       const record = work();
       const draft = record.pages[page] ??= {answers:{},revision:0,pending:false};
       const label = field.dataset.question || field.getAttribute('aria-label') || field.id;
