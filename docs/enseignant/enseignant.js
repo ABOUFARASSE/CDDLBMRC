@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const form = $('ouvrir');
 const endpoint = 'https://qrkzgapnevjzwkosgsnx.supabase.co/functions/v1/cddlbmrc-reponses';
-const titles = {'introduction':'Introduction','cours':'Cours introductif','mission-1':'Mission 1','mission-2':'Mission 2','mission-3':'Mission 3','mission-4':'Mission 4','synthese':'Synthèse','application':'Application'};
+const titles = {'introduction':'Introduction','cours':'Cours introductif','mission-1':'Mission 1','mission-2':'Mission 2','mission-3':'Mission 3','mission-4':'Mission 4','qcm-1':'QCM — Mission 1','qcm-2':'QCM — Mission 2','qcm-3':'QCM — Mission 3','qcm-4':'QCM — Mission 4','synthese':'Synthèse','application':'Application'};
 let code = '';
 let requestNumber = 0;
 const notice = message => { $('etat').textContent = message; };

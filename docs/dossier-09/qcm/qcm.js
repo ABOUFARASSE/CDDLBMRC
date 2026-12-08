@@ -94,74 +94,155 @@ function nouveauTirage() {
   return { tirage, ordres: tirage.map(() => melanger([0, 1, 2])), reponses: null };
 }
 
-let session = 'visiteur';
-try { session = JSON.parse(sessionStorage.getItem('cddlbmrc:d9:identite-v3'))?.session || session; } catch {}
-const cle = 'cddlbmrc:d9:qcm-par-mission:v2:' + session + ':' + mission;
-let essai;
-try { essai = JSON.parse(sessionStorage.getItem(cle)); } catch {}
-if (!essai || !Array.isArray(essai.tirage) || essai.tirage.length !== 5 ||
-    new Set(essai.tirage).size !== 5 || !essai.tirage.every(i => Number.isInteger(i) && banque[i]?.[0] === mission) || !Array.isArray(essai.ordres) || essai.ordres.length !== 5) {
-  essai = nouveauTirage();
-}
-function conserver() {
-  try { sessionStorage.setItem(cle, JSON.stringify(essai)); } catch {}
-}
-conserver();
+const endpoint = 'https://qrkzgapnevjzwkosgsnx.supabase.co/functions/v1/cddlbmrc-reponses';
+const identiteForm = document.getElementById('identite-qcm');
+const renvoyer = document.getElementById('renvoyer');
+const cleInvite = 'cddlbmrc:d9:qcm:identite-directe';
 
-function texte(tag, contenu) {
-  const element = document.createElement(tag);
-  element.textContent = contenu;
-  return element;
+function lireIdentite(cle) {
+  try {
+    const valeur = JSON.parse(sessionStorage.getItem(cle));
+    return valeur?.nom && valeur?.prenom && valeur?.session ? valeur : null;
+  } catch { return null; }
 }
 
-for (const [position, id] of essai.tirage.entries()) {
-  const [, enonce, choix] = banque[id];
-  const bloc = document.createElement('fieldset');
-  bloc.append(texte('legend', (position + 1) + '. ' + enonce));
-  for (const index of essai.ordres[position]) {
-    const proposition = choix[index];
-    const label = document.createElement('label');
-    const radio = document.createElement('input');
-    radio.type = 'radio';
-    radio.name = 'question-' + id;
-    radio.value = String(index);
-    radio.required = true;
-    label.append(radio, document.createTextNode(proposition));
-    bloc.append(label);
+function demarrer(eleve) {
+  identiteForm.hidden = true;
+  const affichee = document.getElementById('identite-affichee');
+  affichee.textContent = 'Session de ' + eleve.prenom + ' ' + eleve.nom;
+  affichee.hidden = false;
+  const changer = document.getElementById('changer-eleve');
+  if (!lireIdentite('cddlbmrc:d9:identite-v3')) {
+    changer.hidden = false;
+    changer.onclick = () => {
+      sessionStorage.removeItem(cleInvite);
+      location.reload();
+    };
   }
-  questions.append(bloc);
-}
-
-function corriger(focus = false) {
-  for (const [position, id] of essai.tirage.entries()) {
-    const [, , choix, attendu, explication] = banque[id];
-    const bloc = questions.children[position];
-    const reponse = essai.reponses[position];
-    for (const radio of bloc.querySelectorAll('input')) {
-      radio.checked = Number(radio.value) === reponse;
-      radio.disabled = true;
-    }
-    const feedback = document.createElement('div');
-    feedback.className = 'feedback';
-    feedback.append(
-      texte('strong', reponse === attendu ? 'Ta réponse est correcte.' : 'Réponse attendue : ' + choix[attendu] + '.'),
-      texte('p', explication)
-    );
-    bloc.append(feedback);
+  const cle = 'cddlbmrc:d9:qcm-par-mission:v2:' + eleve.session + ':' + mission;
+  let essai;
+  try { essai = JSON.parse(sessionStorage.getItem(cle)); } catch {}
+  if (!essai || !Array.isArray(essai.tirage) || essai.tirage.length !== 5 ||
+      new Set(essai.tirage).size !== 5 || !essai.tirage.every(i => Number.isInteger(i) && banque[i]?.[0] === mission) || !Array.isArray(essai.ordres) || essai.ordres.length !== 5) {
+    essai = nouveauTirage();
   }
-  form.querySelector('button').hidden = true;
-  statut.textContent = 'Réponses validées. Le corrigé expliqué est affiché sous chaque question.';
-  if (focus) questions.querySelector('.feedback').scrollIntoView({block:'center'});
-}
-
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  if (essai.reponses) return;
-  const donnees = new FormData(form);
-  if (!essai.tirage.every(id => donnees.has('question-' + id))) return;
-  essai.reponses = essai.tirage.map(id => Number(donnees.get('question-' + id)));
+  function conserver() {
+    try { sessionStorage.setItem(cle, JSON.stringify(essai)); } catch {}
+  }
   conserver();
-  corriger(true);
-});
-form.hidden = false;
-if (essai.reponses) corriger();
+
+  function texte(tag, contenu) {
+    const element = document.createElement(tag);
+    element.textContent = contenu;
+    return element;
+  }
+
+  for (const [position, id] of essai.tirage.entries()) {
+    const [, enonce, choix] = banque[id];
+    const bloc = document.createElement('fieldset');
+    bloc.append(texte('legend', (position + 1) + '. ' + enonce));
+    for (const index of essai.ordres[position]) {
+      const proposition = choix[index];
+      const label = document.createElement('label');
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'question-' + id;
+      radio.value = String(index);
+      radio.required = true;
+      label.append(radio, document.createTextNode(proposition));
+      bloc.append(label);
+    }
+    questions.append(bloc);
+  }
+
+  function corriger(focus = false) {
+    for (const [position, id] of essai.tirage.entries()) {
+      const [, , choix, attendu, explication] = banque[id];
+      const bloc = questions.children[position];
+      const reponse = essai.reponses[position];
+      for (const radio of bloc.querySelectorAll('input')) {
+        radio.checked = Number(radio.value) === reponse;
+        radio.disabled = true;
+      }
+      const feedback = document.createElement('div');
+      feedback.className = 'feedback';
+      feedback.append(
+        texte('strong', reponse === attendu ? 'Ta réponse est correcte.' : 'Réponse attendue : ' + choix[attendu] + '.'),
+        texte('p', explication)
+      );
+      bloc.append(feedback);
+    }
+    form.querySelector('button').hidden = true;
+    statut.textContent = 'Réponses validées. Le corrigé expliqué est affiché sous chaque question.';
+    if (focus) questions.querySelector('.feedback').scrollIntoView({block:'center'});
+  }
+
+  let enCours = false;
+  async function transmettre() {
+    if (!essai.reponses || essai.transmis || enCours) return;
+    enCours = true;
+    renvoyer.hidden = true;
+    statut.textContent = 'Réponses validées. Transmission à ton enseignant…';
+    essai.revision ??= Date.now();
+    conserver();
+    const answers = Object.fromEntries(essai.tirage.map((id, position) => {
+      const [, question, choix] = banque[id];
+      return ['qcm-' + id, {label: (position + 1) + '. ' + question, value: choix[essai.reponses[position]]}];
+    }));
+    try {
+      const response = await fetch(endpoint, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        keepalive:true,
+        body:JSON.stringify({action:'save',session:eleve.session,nom:eleve.nom,prenom:eleve.prenom,page:'qcm-' + mission,revision:essai.revision,answers})
+      });
+      if (!response.ok) throw new Error();
+      essai.transmis = true;
+      conserver();
+      statut.textContent = 'Réponses transmises à ton enseignant. Le corrigé reste affiché sous chaque question.';
+    } catch {
+      statut.textContent = 'Transmission en attente. Tes réponses et ton corrigé restent disponibles dans cet onglet.';
+      renvoyer.hidden = false;
+    } finally { enCours = false; }
+  }
+
+  renvoyer.addEventListener('click', () => void transmettre());
+  window.addEventListener('online', () => void transmettre());
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (essai.reponses) return;
+    const donnees = new FormData(form);
+    if (!essai.tirage.every(id => donnees.has('question-' + id))) return;
+    essai.reponses = essai.tirage.map(id => Number(donnees.get('question-' + id)));
+    conserver();
+    corriger(true);
+    void transmettre();
+  });
+  form.hidden = false;
+  if (essai.reponses) {
+    corriger();
+    if (essai.transmis) statut.textContent = 'Réponses transmises à ton enseignant. Le corrigé est affiché sous chaque question.';
+    else void transmettre();
+  }
+}
+
+const eleve = lireIdentite('cddlbmrc:d9:identite-v3') || lireIdentite(cleInvite);
+if (eleve) demarrer(eleve);
+else {
+  identiteForm.hidden = false;
+  identiteForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const donnees = new FormData(identiteForm);
+    const nom = String(donnees.get('nom')).trim();
+    const prenom = String(donnees.get('prenom')).trim();
+    if (!nom || !prenom) {
+      statut.textContent = 'Indique ton nom et ton prénom.';
+      return;
+    }
+    const identite = {nom, prenom, session:crypto.randomUUID()};
+    try { sessionStorage.setItem(cleInvite, JSON.stringify(identite)); } catch {}
+    statut.textContent = '';
+    demarrer(identite);
+  });
+}

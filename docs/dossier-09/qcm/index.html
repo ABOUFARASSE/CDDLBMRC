@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QCM formatif — Dossier 9</title>
-<link rel="stylesheet" href="../missions.css"><script src="qcm.js?v=3" defer></script>
+<link rel="stylesheet" href="../missions.css"><script src="qcm.js?v=4" defer></script>
 <style>
 main{max-width:52rem;margin:auto;padding:1.5rem}
 fieldset{margin-block:1.5rem;padding:1rem;border:1px solid #aeb2bb;border-radius:.45rem}
@@ -14,9 +14,15 @@ fieldset input{margin-inline-end:.65rem}
 <body><main id="contenu">
 <nav aria-label="Retour"><a id="retour" href="../">Retour au dossier 9</a></nav>
 <h1 id="titre">QCM formatif</h1>
-<p>Réponds aux cinq questions tirées au hasard. Trois te placent dans une situation professionnelle et deux vérifient les notions de la mission. Choisis une seule réponse par question, puis valide pour lire le corrigé expliqué. Cette activité est sans note.</p>
+<p>Réponds aux cinq questions tirées au hasard. Trois te placent dans une situation professionnelle et deux vérifient les notions de la mission. Choisis une seule réponse par question, puis valide pour lire le corrigé expliqué. Cette activité est sans note. Tes réponses sont transmises à ton enseignant après validation.</p>
 <noscript><p>Active JavaScript pour accéder au QCM.</p></noscript>
+<p id="identite-affichee" hidden></p><button id="changer-eleve" class="reveal" type="button" hidden>Changer d’élève</button>
+<form id="identite-qcm" class="identite-form" hidden>
+<label>Nom <input name="nom" maxlength="80" autocomplete="off" required></label>
+<label>Prénom <input name="prenom" maxlength="80" autocomplete="off" required></label>
+<button class="button" type="submit">Commencer le QCM</button>
+</form>
 <form id="qcm" hidden><div id="questions"></div><button class="button" type="submit">Valider mes réponses</button></form>
-<p id="statut" role="status" tabindex="-1"></p>
+<p id="statut" role="status" tabindex="-1"></p><button id="renvoyer" class="button" type="button" hidden>Réessayer l’envoi</button>
 </main><footer class="site-credit" style="font-size:0.75rem;text-align:center;padding:1rem 0.75rem">Badr ABOUFARASSE, PhD. 2026-2027. Tous droits réservés</footer>
 </body></html>
